@@ -71,7 +71,7 @@ public class AdverseEventsRegisterData implements Comparable<AdverseEventsRegist
 		Patient p = aeForm.getPatient();
 		Date dob = p.getBirthdate();
 		SimpleDateFormat sdf = new SimpleDateFormat();
-		sdf.applyPattern(MdrtbConstants.RUSSIAN_DATE_FORMAT);
+		sdf.applyPattern(MdrtbConstants.DATE_FORMAT_REPORT);
 		return sdf.format(dob);
 	}
 	
@@ -80,7 +80,7 @@ public class AdverseEventsRegisterData implements Comparable<AdverseEventsRegist
 			return null;
 		Date od = aeForm.getEncounterDatetime();
 		SimpleDateFormat sdf = new SimpleDateFormat();
-		sdf.applyPattern(MdrtbConstants.RUSSIAN_DATE_FORMAT);
+		sdf.applyPattern(MdrtbConstants.DATE_FORMAT_REPORT);
 		return sdf.format(od);
 	}
 	
@@ -267,7 +267,7 @@ public class AdverseEventsRegisterData implements Comparable<AdverseEventsRegist
 		if (ycd == null)
 			return null;
 		SimpleDateFormat sdf = new SimpleDateFormat();
-		sdf.applyPattern(MdrtbConstants.RUSSIAN_DATE_FORMAT);
+		sdf.applyPattern(MdrtbConstants.DATE_FORMAT_REPORT);
 		return sdf.format(ycd);
 		
 	}

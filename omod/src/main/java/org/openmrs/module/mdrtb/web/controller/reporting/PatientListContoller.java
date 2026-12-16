@@ -504,9 +504,9 @@ public class PatientListContoller {
 			report.append(OPEN_TR);
 			report.append(ALIGN_LEFT_TAG).append(i).append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(getRegistrationNumber(tf)).append(CLOSE_TD);
-			report.append(ALIGN_LEFT_TAG).append(Context.getDateFormat().format(tf.getEncounterDatetime())).append(CLOSE_TD);
+			report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getEncounterDatetime())).append(CLOSE_TD);
 			if (tf.getTreatmentStartDate() != null)
-				report.append(ALIGN_LEFT_TAG).append(Context.getDateFormat().format(tf.getTreatmentStartDate()))
+				report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentStartDate()))
 				        .append(CLOSE_TD);
 			else
 				report.append(OPEN_CLOSE_TD);
@@ -516,7 +516,7 @@ public class PatientListContoller {
 				report.append(OPEN_CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(p.getFamilyName()).append(",").append(p.getGivenName()).append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(getGender(p)).append(CLOSE_TD);
-			report.append(ALIGN_LEFT_TAG).append(Context.getDateFormat().format(p.getBirthdate())).append(CLOSE_TD);
+			report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(p.getBirthdate())).append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(tf.getAgeAtTB03Registration()).append(CLOSE_TD);
 			
 			if (tf.getAnatomicalSite() != null) {
@@ -718,7 +718,7 @@ public class PatientListContoller {
 				report.append(OPEN_CLOSE_TD);
 			}
 			if (tf.getTreatmentOutcomeDate() != null) {
-				report.append(ALIGN_LEFT_TAG).append(Context.getDateFormat().format(tf.getTreatmentOutcomeDate()))
+				report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentOutcomeDate()))
 				        .append(CLOSE_TD);
 			} else {
 				report.append(OPEN_CLOSE_TD);
@@ -7795,7 +7795,7 @@ public class PatientListContoller {
 	public static String getDrtbCasesTable(List<Location> locList, Integer year, Integer quarter, Integer month,
 	        Integer month2, boolean restfulLink) {
 		
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		sdf.setLenient(false);
 		
 		List<TB03uForm> tb03us = Context.getService(MdrtbService.class).getTB03uFormsFilled(locList, year, quarter, month,
@@ -8176,7 +8176,7 @@ public class PatientListContoller {
 	
 	public static String getDrTbPatientsWithoutTreatmentTable(List<Location> locList, Integer year, Integer quarter,
 	        Integer month, boolean restfulLink) {
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		sdf.setLenient(false);
 		List<TB03Form> tb03s = Context.getService(MdrtbService.class).getTB03FormsFilled(locList, year, quarter, month,
 		    month);
@@ -8580,7 +8580,7 @@ public class PatientListContoller {
 	        Integer monthInt, Integer month2Int, boolean restfulLink) {
 		List<TB03uForm> tb03us = Context.getService(MdrtbService.class).getTB03uFormsFilled(locList, year, quarterInt,
 		    monthInt, month2Int);
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		sdf.setLenient(false);
 		Collections.sort(tb03us);
 		
@@ -8918,7 +8918,7 @@ public class PatientListContoller {
 	
 	////////////////////// UTILITY FUNCTIONS //////////////////////////
 	private static String renderPerson(Person p, boolean gender) {
-		SimpleDateFormat dateFormat = Context.getDateFormat();
+		SimpleDateFormat dateFormat = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		dateFormat.setLenient(false);
 		String ret = "";
 		ret += ALIGN_LEFT_TAG + p.getFamilyName() + "," + p.getGivenName() + CLOSE_TD;
@@ -8936,7 +8936,7 @@ public class PatientListContoller {
 	private static String renderDate(Date date) {
 		if (date == null)
 			return "";
-		SimpleDateFormat dateFormat = Context.getDateFormat();
+		SimpleDateFormat dateFormat = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		dateFormat.setLenient(false);
 		return dateFormat.format(date);
 	}
@@ -9005,7 +9005,7 @@ public class PatientListContoller {
 	}
 	
 	public static String getTransferFromDate(TB03Form tf) {
-		SimpleDateFormat dateFormat = Context.getDateFormat();
+		SimpleDateFormat dateFormat = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		dateFormat.setLenient(false);
 		
 		TransferInForm tif = getTransferInForm(tf);

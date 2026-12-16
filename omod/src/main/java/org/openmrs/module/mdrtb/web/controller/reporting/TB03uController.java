@@ -13,6 +13,7 @@ import org.openmrs.api.context.Context;
 import org.openmrs.module.mdrtb.District;
 import org.openmrs.module.mdrtb.Facility;
 import org.openmrs.module.mdrtb.MdrtbConcepts;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.Region;
 import org.openmrs.module.mdrtb.ReportType;
 import org.openmrs.module.mdrtb.api.MdrtbService;
@@ -183,7 +184,7 @@ public class TB03uController {
 		        .getTB03uFormsFilled(locList, year, quarter, month, month2);
 		
 		ArrayList<TB03uData> patientSet = new ArrayList<>();
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		
 		Integer codId = null;
 		

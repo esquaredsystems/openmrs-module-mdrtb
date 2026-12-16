@@ -10,6 +10,7 @@ import javax.naming.Context;
 
 import org.openmrs.Concept;
 import org.openmrs.Patient;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.api.MdrtbService;
 import org.openmrs.module.mdrtb.form.custom.EndOfTreatmentForm;
 import org.openmrs.module.mdrtb.form.custom.TB03Form;
@@ -69,7 +70,7 @@ public class EndOfTreatmentController {
 	 */
 	private static EndOfTreatmentData newRow(Patient patient, Integer patientProgramId, Date registrationDate,
 	        Location registrationLocation, Concept treatmentOutcome, Date treatmentOutcomeDate) {
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		EndOfTreatmentData row = new EndOfTreatmentData();
 		row.setPatient(patient);
 		if (registrationDate != null) {

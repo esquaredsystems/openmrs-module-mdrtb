@@ -1,5 +1,6 @@
 package org.openmrs.module.mdrtb.web.controller.reporting;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -15,6 +16,7 @@ import org.openmrs.api.context.Context;
 import org.openmrs.module.mdrtb.District;
 import org.openmrs.module.mdrtb.Facility;
 import org.openmrs.module.mdrtb.MdrtbConcepts;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.MdrtbUtil;
 import org.openmrs.module.mdrtb.Region;
 import org.openmrs.module.mdrtb.ReportType;
@@ -269,7 +271,7 @@ public class DOTSDQController {
 				continue;
 			}
 			dqi.setPatient(patient);
-			dqi.setDateOfBirth(Context.getDateFormat().format(patient.getBirthdate()));
+			dqi.setDateOfBirth(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(patient.getBirthdate()));
 			
 			//DUPLICATE TB03
 			Integer patientProgramId = null;
@@ -438,7 +440,7 @@ public class DOTSDQController {
 			// patientList.add(patient);
 			dqi.setPatient(patient);
 			dqi.setLocName(tofLoc.getDisplayString());
-			dqi.setDateOfBirth(Context.getDateFormat().format(patient.getBirthdate()));
+			dqi.setDateOfBirth(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(patient.getBirthdate()));
 			foundFlag = Boolean.FALSE;
 			errorFlag = Boolean.FALSE;
 			allTifs = Context.getService(MdrtbService.class).getTransferInFormsFilledForPatient(patient);
@@ -477,7 +479,7 @@ public class DOTSDQController {
 			// patientList.add(patient);
 			dqi.setPatient(patient);
 			dqi.setLocName(tifLoc.getDisplayString());
-			dqi.setDateOfBirth(Context.getDateFormat().format(patient.getBirthdate()));
+			dqi.setDateOfBirth(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(patient.getBirthdate()));
 			foundFlag = Boolean.FALSE;
 			errorFlag = Boolean.FALSE;
 			Context.getService(MdrtbService.class).getTransferOutFormsFilledForPatient(patient);

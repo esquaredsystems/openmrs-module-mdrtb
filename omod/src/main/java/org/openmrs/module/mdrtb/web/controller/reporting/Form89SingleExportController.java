@@ -12,6 +12,7 @@ import org.openmrs.Patient;
 import org.openmrs.api.context.Context;
 import org.openmrs.module.mdrtb.District;
 import org.openmrs.module.mdrtb.Facility;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.Region;
 import org.openmrs.module.mdrtb.ReportType;
 import org.openmrs.module.mdrtb.api.MdrtbService;
@@ -171,7 +172,7 @@ public class Form89SingleExportController {
 		List<Form89> f89List = Context.getService(MdrtbService.class).getForm89FormsFilled(locList, year, quarter, month, month2);
 		
 		ArrayList<Form89Data> patientSet = new ArrayList<>();
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		
 		for (final Form89 f89 : f89List) {
 			System.out.println("Processing: " + f89.getPatient().toString());

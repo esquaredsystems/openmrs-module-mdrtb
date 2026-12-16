@@ -15,6 +15,7 @@ import org.openmrs.Patient;
 import org.openmrs.api.context.Context;
 import org.openmrs.module.mdrtb.District;
 import org.openmrs.module.mdrtb.Facility;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.MdrtbUtil;
 import org.openmrs.module.mdrtb.Region;
 import org.openmrs.module.mdrtb.ReportType;
@@ -237,7 +238,7 @@ public class MDRDQController {
 			}
 			//patientList.add(patient);
 			dqi.setPatient(patient);
-			dqi.setDateOfBirth(Context.getDateFormat().format(patient.getBirthdate()));
+			dqi.setDateOfBirth(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(patient.getBirthdate()));
 			
 			if (tf.getAgeAtMDRRegistration() == null) {
 				missingAge.add(dqi);

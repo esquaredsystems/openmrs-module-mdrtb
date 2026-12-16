@@ -11,6 +11,7 @@ import org.openmrs.Concept;
 import org.openmrs.Location;
 import org.openmrs.Patient;
 import org.openmrs.api.context.Context;
+import org.openmrs.module.mdrtb.MdrtbConstants;
 import org.openmrs.module.mdrtb.form.custom.EndOfTreatmentForm;
 import org.openmrs.module.mdrtb.form.custom.EndOfTreatmentForm.FollowupXray;
 import org.openmrs.module.mdrtb.form.custom.SmearForm;
@@ -21,7 +22,7 @@ import org.openmrs.module.mdrtb.form.custom.SmearForm;
  * <p>
  * The patient columns are filled by EndOfTreatmentController (omod). The End of Treatment columns
  * are filled by {@link #fillEndOfTreatmentColumns(EndOfTreatmentForm)} and stay empty when the
- * program has no End of Treatment form yet. Dates are formatted with Context.getDateFormat() and
+ * program has no End of Treatment form yet. Dates are dd.MM.yyyy (MdrtbConstants.DATE_FORMAT_REPORT) and
  * concepts are shown by their name in Context.getLocale(), as in TB03Data.
  */
 public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
@@ -83,7 +84,7 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 		if (form == null) {
 			return;
 		}
-		SimpleDateFormat sdf = Context.getDateFormat();
+		SimpleDateFormat sdf = new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT);
 		dispensaryGroup = conceptName(form.getDispensaryGroup());
 		followupXrays = new ArrayList<>();
 		for (FollowupXray xray : form.getFollowupXrays()) {

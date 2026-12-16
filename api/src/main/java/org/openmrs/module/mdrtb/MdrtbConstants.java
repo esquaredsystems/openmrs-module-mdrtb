@@ -11,7 +11,8 @@ public class MdrtbConstants {
 	
 	public static final String DATE_FORMAT_DISPLAY = "dd/MMM/yyyy";
 	
-	public static final String RUSSIAN_DATE_FORMAT = "yyyy.MM.dd";
+	/** Every date shown in a report, whatever the user's language (e.g. 21.12.2024) */
+	public static final String DATE_FORMAT_REPORT = "dd.MM.yyyy";
 	
 	public static final String SQL_DATE_FORMAT = "yyyy-MM-dd";
 	

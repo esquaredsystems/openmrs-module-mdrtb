@@ -2,7 +2,7 @@
 # Java OpenMRS module(Maven). Packaged as modules/mdrtb-x.y.z.omod. Requires OpenMRS ≥2.3.1.
 # Shared facts (domain model, concept/encounter-type/identifier UUIDs, topology): ../.agents/graph.md
 # Usage + notation legend + maintenance rules: ../.agents/instructions.md
-# Last updated: 2026-11-17 (End of Treatment form fields + concepts 890-906, one form per program)
+# Last updated: 2026-12-03 (report dates: dd.MM.yyyy for every language, MdrtbConstants.DATE_FORMAT_REPORT)
 
 ## § MODULE LAYOUT
 ```
@@ -184,3 +184,8 @@ api/src/main/resources/messages_{tj,ru,fr,id_ID}.properties
 omod/src/main/resources/messages.properties
 omod/src/main/resources/messages_{tj,ru,fr,id_ID}.properties
 ```
+Report dates: every date string in report data sent to mdrtb-web is dd.MM.yyyy for every language
+(MdrtbConstants.DATE_FORMAT_REPORT, new SimpleDateFormat each time). Used by TB03, TB03u, Form89,
+Missing TB03(u), DOTS/MDR DQ, End of Treatment, Patient List, Adverse Events register.
+Do NOT use Context.getDateFormat() for report output (it follows the user locale: en gives MM/dd/yyyy).
+Spring CustomDateEditor binders (input parsing) still use Context.getDateFormat().
