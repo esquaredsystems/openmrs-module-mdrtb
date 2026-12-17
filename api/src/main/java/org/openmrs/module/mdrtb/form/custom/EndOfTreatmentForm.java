@@ -310,6 +310,31 @@ public class EndOfTreatmentForm extends AbstractSimpleForm {
 		}
 	}
 	
+	/** General notes / comments on the End of Treatment, free text (CLINICIAN NOTES) */
+	public String getNotes() {
+		Obs obs = findObs(MdrtbConcepts.CLINICIAN_NOTES);
+		return obs == null ? null : obs.getValueText();
+	}
+	
+	public void setNotes(String notes) {
+		if (notes != null && notes.trim().isEmpty()) {
+			notes = null;
+		}
+		Concept question = conceptForWrite(MdrtbConcepts.CLINICIAN_NOTES, "CLINICIAN_NOTES", notes != null);
+		Obs obs = findObs(MdrtbConcepts.CLINICIAN_NOTES);
+		if (obs == null && notes == null) {
+			return;
+		}
+		if (obs == null || !Objects.equals(obs.getValueText(), notes)) {
+			voidObs(obs);
+			if (notes != null) {
+				obs = newObs(question);
+				obs.setValueText(notes);
+				encounter.addObs(obs);
+			}
+		}
+	}
+	
 	/**
 	 * Smear microscopy results of this program for the follow-up months (FOLLOWUP_SMEAR_MONTHS),
 	 * read from the COMMON TEST lab results by their MONTH OF TREATMENT attribute (and from old

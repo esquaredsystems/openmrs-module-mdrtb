@@ -42,6 +42,21 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 	
 	private String dateOfBirth;
 	
+	/** PTB / EPTB (anatomical site) from the TB03, or from the TB03u for MDR-TB */
+	private String siteOfDisease;
+	
+	/**
+	 * Basis for diagnosis, a message key ({@link BasisForDiagnosis}). Null only when the program has
+	 * no lab result and Form 89 gives the diagnosis instead.
+	 */
+	private String diagnosisKey;
+	
+	/**
+	 * Fallback when the program has no lab result at all: Form 89 "Clinical Diagnosis" (LOCATION OF
+	 * PTB, or LOCATION OF EPTB)
+	 */
+	private String diagnosis;
+	
 	/** Treatment outcome on the TB03 / TB03u */
 	private String treatmentOutcome;
 	
@@ -74,6 +89,8 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 	private String removalFromObservationDate;
 	
 	private String removalFromObservationReason;
+	
+	private String notes;
 	
 	/**
 	 * Copies the End of Treatment columns of this row from the form. Does nothing when the form is
@@ -111,6 +128,7 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 		transferToGroup3Reason = conceptName(form.getTransferToGroup3Reason());
 		removalFromObservationDate = formatDate(sdf, form.getRemovalFromObservationDate());
 		removalFromObservationReason = form.getRemovalFromObservationReason();
+		notes = form.getNotes();
 	}
 	
 	private static String formatDate(SimpleDateFormat sdf, Date date) {
@@ -173,6 +191,30 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 		this.dateOfBirth = dateOfBirth;
 	}
 	
+	public String getSiteOfDisease() {
+		return siteOfDisease;
+	}
+	
+	public void setSiteOfDisease(String siteOfDisease) {
+		this.siteOfDisease = siteOfDisease;
+	}
+	
+	public String getDiagnosisKey() {
+		return diagnosisKey;
+	}
+	
+	public void setDiagnosisKey(String diagnosisKey) {
+		this.diagnosisKey = diagnosisKey;
+	}
+	
+	public String getDiagnosis() {
+		return diagnosis;
+	}
+	
+	public void setDiagnosis(String diagnosis) {
+		this.diagnosis = diagnosis;
+	}
+	
 	public String getTreatmentOutcome() {
 		return treatmentOutcome;
 	}
@@ -219,6 +261,10 @@ public class EndOfTreatmentData implements Comparable<EndOfTreatmentData> {
 	
 	public String getRemovalFromObservationReason() {
 		return removalFromObservationReason;
+	}
+	
+	public String getNotes() {
+		return notes;
 	}
 	
 	@Override

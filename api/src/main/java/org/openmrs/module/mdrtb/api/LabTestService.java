@@ -308,6 +308,12 @@ public interface LabTestService extends OpenmrsService {
 	LabTestAttribute getHain2AttributeByTestAndName(LabTest labTest, String name);
 	
 	@Authorized(MdrtbConfig.VIEW_LAB_TEST_PRIVILEGE)
+	LabTestAttribute getXpertUltraAttributeByTestAndName(LabTest labTest, String name);
+	
+	@Authorized(MdrtbConfig.VIEW_LAB_TEST_PRIVILEGE)
+	LabTestAttribute getXpertXdrAttributeByTestAndName(LabTest labTest, String name);
+	
+	@Authorized(MdrtbConfig.VIEW_LAB_TEST_PRIVILEGE)
 	LabTestAttribute getSmearAttributeByTestAndName(LabTest labTest, String name);
 	
 	@Authorized(MdrtbConfig.VIEW_LAB_TEST_PRIVILEGE)

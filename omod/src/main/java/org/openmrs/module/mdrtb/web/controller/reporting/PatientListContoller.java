@@ -504,9 +504,12 @@ public class PatientListContoller {
 			report.append(OPEN_TR);
 			report.append(ALIGN_LEFT_TAG).append(i).append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(getRegistrationNumber(tf)).append(CLOSE_TD);
-			report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getEncounterDatetime())).append(CLOSE_TD);
+			report.append(ALIGN_LEFT_TAG)
+			        .append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getEncounterDatetime()))
+			        .append(CLOSE_TD);
 			if (tf.getTreatmentStartDate() != null)
-				report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentStartDate()))
+				report.append(ALIGN_LEFT_TAG)
+				        .append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentStartDate()))
 				        .append(CLOSE_TD);
 			else
 				report.append(OPEN_CLOSE_TD);
@@ -516,7 +519,9 @@ public class PatientListContoller {
 				report.append(OPEN_CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(p.getFamilyName()).append(",").append(p.getGivenName()).append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(getGender(p)).append(CLOSE_TD);
-			report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(p.getBirthdate())).append(CLOSE_TD);
+			report.append(ALIGN_LEFT_TAG)
+			        .append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(p.getBirthdate()))
+			        .append(CLOSE_TD);
 			report.append(ALIGN_LEFT_TAG).append(tf.getAgeAtTB03Registration()).append(CLOSE_TD);
 			
 			if (tf.getAnatomicalSite() != null) {
@@ -718,7 +723,8 @@ public class PatientListContoller {
 				report.append(OPEN_CLOSE_TD);
 			}
 			if (tf.getTreatmentOutcomeDate() != null) {
-				report.append(ALIGN_LEFT_TAG).append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentOutcomeDate()))
+				report.append(ALIGN_LEFT_TAG)
+				        .append(new SimpleDateFormat(MdrtbConstants.DATE_FORMAT_REPORT).format(tf.getTreatmentOutcomeDate()))
 				        .append(CLOSE_TD);
 			} else {
 				report.append(OPEN_CLOSE_TD);

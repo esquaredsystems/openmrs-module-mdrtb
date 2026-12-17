@@ -71,6 +71,7 @@ public class EndOfTreatmentFormResourceController extends DataDelegatingCrudReso
 		description.addProperty("transferToGroup3Reason", representation);
 		description.addProperty("removalFromObservationDate");
 		description.addProperty("removalFromObservationReason");
+		description.addProperty("notes");
 		return description;
 	}
 	
@@ -92,7 +93,7 @@ public class EndOfTreatmentFormResourceController extends DataDelegatingCrudReso
 			        .property("transferToGroup3Date", new DateProperty())
 			        .property("transferToGroup3Reason", new RefProperty("#/definitions/ConceptGet"))
 			        .property("removalFromObservationDate", new DateProperty())
-			        .property("removalFromObservationReason", new StringProperty());
+			        .property("removalFromObservationReason", new StringProperty()).property("notes", new StringProperty());
 		}
 		return modelImpl;
 	}

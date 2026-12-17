@@ -33,6 +33,12 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 	
 	private String registrationFacility;
 	
+	private String siteOfDisease;
+	
+	private String diagnosisKey;
+	
+	private String diagnosis;
+	
 	private String treatmentOutcome;
 	
 	private String treatmentOutcomeDate;
@@ -55,6 +61,8 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 	
 	private String removalFromObservationReason;
 	
+	private String notes;
+	
 	public SimpleEndOfTreatmentData() {
 	}
 	
@@ -69,6 +77,9 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 		if (data.getRegistrationLocation() != null) {
 			registrationFacility = data.getRegistrationLocation().getName();
 		}
+		siteOfDisease = data.getSiteOfDisease();
+		diagnosisKey = data.getDiagnosisKey();
+		diagnosis = data.getDiagnosis();
 		treatmentOutcome = data.getTreatmentOutcome();
 		treatmentOutcomeDate = data.getTreatmentOutcomeDate();
 		if (data.getEndOfTreatmentForm() != null) {
@@ -90,6 +101,7 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 		transferToGroup3Reason = data.getTransferToGroup3Reason();
 		removalFromObservationDate = data.getRemovalFromObservationDate();
 		removalFromObservationReason = data.getRemovalFromObservationReason();
+		notes = data.getNotes();
 	}
 	
 	@Override
@@ -131,6 +143,18 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 	
 	public String getRegistrationFacility() {
 		return registrationFacility;
+	}
+	
+	public String getSiteOfDisease() {
+		return siteOfDisease;
+	}
+	
+	public String getDiagnosisKey() {
+		return diagnosisKey;
+	}
+	
+	public String getDiagnosis() {
+		return diagnosis;
 	}
 	
 	public String getTreatmentOutcome() {
@@ -175,5 +199,9 @@ public class SimpleEndOfTreatmentData extends BaseOpenmrsData {
 	
 	public String getRemovalFromObservationReason() {
 		return removalFromObservationReason;
+	}
+	
+	public String getNotes() {
+		return notes;
 	}
 }

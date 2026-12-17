@@ -155,6 +155,22 @@ public class SmearForm extends AbstractSimpleForm implements Comparable<SmearFor
 		return obs == null ? null : obs.getValueCoded();
 	}
 	
+	/**
+	 * The MICROSCOPY RESULT of a lab-module smear (NEGATIVE, 1-19 AFB, 1+, 2+, 3+). The lab smear
+	 * test records this beside TUBERCULOSIS SMEAR RESULT. Old specimen-collection encounters do not
+	 * have it, so it is null for them.
+	 */
+	public Concept getMicroscopyResult() {
+		if (labTest != null) {
+			LabTestAttribute attribute = Context.getService(LabTestService.class).getSmearAttributeByTestAndName(labTest,
+			    MdrtbConcepts.MICROSCOPY_RESULT);
+			if (attribute != null && attribute.getValue() instanceof Concept) {
+				return (Concept) attribute.getValue();
+			}
+		}
+		return null;
+	}
+	
 	public void setSmearResult(Concept result) {
 		Obs obsgroup = MdrtbUtil.getObsFromEncounter(
 		    Context.getService(MdrtbService.class).getConcept(MdrtbConcepts.SMEAR_CONSTRUCT), encounter);

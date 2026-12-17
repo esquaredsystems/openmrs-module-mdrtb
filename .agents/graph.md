@@ -66,7 +66,8 @@ mdrtb/endoftreatment / mdrtb/endoftreatment/{uuid}   # End of Treatment form; ?q
     # fields (GET): dispensaryGroup (Concept: Ia/Ib/Ic/Id), followupXrays [{monthOfTreatment, date, result}],
     #        followupLabTests [{monthOfTreatment, date, result, testNumber, lab}] READ ONLY,
     #        transferToGroup2Date, transferToGroup3Date, transferToGroup3Reason (Concept, ONE answer:
-    #        MAJOR_RESIDUAL_CHANGES / DISABILITY / TB_HIV), removalFromObservationDate, removalFromObservationReason (text)
+    #        MAJOR_RESIDUAL_CHANGES / DISABILITY / TB_HIV), removalFromObservationDate, removalFromObservationReason (text),
+    #        notes (text, CLINICIAN_NOTES; general notes/comments, added 2026-12-16)
     #        Row values (Date/Concept) inside the lists are converted by ConversionUtil like top-level fields.
     # X-rays: NOT 5 fields - one obs group per month, NO limit on how many (agreed 2026-11-17):
     #        FOLLOWUP_XRAY_CONSTRUCT {MONTH_OF_TREATMENT, XRAY_DATE, FOLLOWUP_XRAY_RESULT}
@@ -121,8 +122,21 @@ mdrtb/endoftreatmentreport?type=dots|mdr&year=&quarter=|month=&location=   # End
     #   no EoT form -> endOfTreatmentUuid null and EoT columns empty. Labs come from the EoT form, so they
     #   are empty too until the form is saved (same as the form page).
     # followupXrays / followupLabTests = lists in one cell (ALL X-rays by month; smears of months 1,3,5)
-    #   (agreed 2026-11-17, instead of the Excel's 5 X-ray + 2 lab columns). Dates as Context.getDateFormat(),
+    #   (agreed 2026-11-17, instead of the Excel's 5 X-ray + 2 lab columns). Dates dd.MM.yyyy (DATE_FORMAT_REPORT),
     #   concepts as names in Context.getLocale(), gender raw M/F (as TB03Data).
+    # columns added 2026-12-16: siteOfDisease (PTB/EPTB, short name; DOTS: TB03, MDR: the TB03u's own site),
+    #   notes (EoT form).
+    # BASIS FOR DIAGNOSIS (2026-12-17, header mdrtb.tb03.basisForDiagnosis): diagnosisKey = message key from
+    #   api reporting/custom/BasisForDiagnosis over ALL lab results of the row's OWN program (MDR rows: MDR
+    #   program only). Positive: smear SMEAR RESULT in getPositiveResultConcepts or MICROSCOPY RESULT 1-19 AFB/1+/2+/3+;
+    #   culture in getPositiveResultConcepts ONLY (GROWTH does not count); Xpert/HAIN/HAIN2 MTB POSITIVE; Ultra
+    #   POSITIVE /S /R /I /TRACE; XDR POSITIVE. Resistant: Xpert RIF DETECTED, Ultra /R, any XDR drug R, any DST
+    #   RESISTANT (HAIN/HAIN2 resistance NEVER counts). Positive w/o resistance: DOTS -> bacSusceptible; MDR ->
+    #   bacSusceptible only if tested (Xpert RIF result, Ultra S/R, XDR S/R, DST R/S) else bacPending.
+    #   Not positive -> clinical. NO lab result at all -> diagnosis = Form 89 "Clinical Diagnosis" (LOCATION_OF_PTB,
+    #   else LOCATION_OF_EPTB; latest Form 89 of the DOTS program, MDR rows via the linked TB03) -> else clinical.
+    #   Xpert Ultra / XDR have no form class: read from COMMON TEST lab tests by group "XPERT ULTRA" / "XPERT XDR"
+    #   (LabTestService.getXpertUltra/XdrAttributeByTestAndName). TESTS: BasisForDiagnosisTest (13, no DB).
     # TESTS: api reporting/custom/EndOfTreatmentDataColumnsTest (5, DB); omod EndOfTreatmentResourceControllerTest
     #   = @Ignore placeholders (dead, see § TEST EXECUTION).
 mdrtb/tb07report / mdrtb/tb07ureport / mdrtb/tb08report / mdrtb/tb08ureport
@@ -135,6 +149,15 @@ mdrtb/yellowcard?formUuid={AE encounter uuid} | ?year=&quarter=|month=&location=
     # hospitalization (initial vs prolonged) tick nothing. Dates yyyy-MM-dd.
     # TESTS (no DB): api reporting/pv/YellowCardDataTest (68), omod web/dto/SimpleYellowCardDataTest (4).
     #   YellowCardData.Lookups is the seam: tests pass fakes instead of Context/MdrtbService.
+```
+
+## § LAB ATTRIBUTE LOOKUP (fixed 2026-12-17)
+```
+LabTestService.get<Group>AttributeByTestAndName(labTest, name) / getLabTestAttributeTypeByTestTypeAndName:
+callers pass MdrtbConcepts constants, which are concept UUIDs since b2604c9b (2026-10-08). Attribute types are
+NAMED ("MTB RESULT"), so name-only matching returned nothing for every lab-module result from 2026-10-08 until
+this fix. LabTestServiceImpl.findAttributeType matches by: name, else datatype_config (= concept uuid of coded
+attributes), else any name of the concept (dates/numbers/text). TEST: api/LabTestAttributeTypeLookupTest.
 ```
 
 ## § TEST EXECUTION (measured 2026-10-26 — read before trusting "the tests pass")

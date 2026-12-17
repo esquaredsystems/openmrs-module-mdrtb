@@ -32,13 +32,10 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 	
 	private MdrtbService service;
 	
-	private SimpleDateFormat sdf;
-	
 	@Before
 	public void runBeforeEachTest() throws Exception {
 		super.initTestData();
 		service = Context.getService(MdrtbService.class);
-		sdf = Context.getDateFormat();
 		Encounter encounter = new Encounter();
 		encounter.setPatient(hermione);
 		encounter.setLocation(hogwarts);
@@ -46,6 +43,10 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 		form = new EndOfTreatmentForm(encounter);
 	}
 	
+	/*
+	 * Report dates are always dd.MM.yyyy (MdrtbConstants.DATE_FORMAT_REPORT), whatever the user's
+	 * language, so the expected values below are written out literally, e.g. 2023-10-01 -> "01.10.2023".
+	 */
 	private static Date date(String yyyyMMdd) throws Exception {
 		return new SimpleDateFormat("yyyy-MM-dd").parse(yyyyMMdd);
 	}
@@ -73,6 +74,7 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 		assertNull(row.getTransferToGroup3Reason());
 		assertNull(row.getRemovalFromObservationDate());
 		assertNull(row.getRemovalFromObservationReason());
+		assertNull(row.getNotes());
 	}
 	
 	@Test
@@ -88,6 +90,7 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 		assertNull(row.getTransferToGroup3Reason());
 		assertNull(row.getRemovalFromObservationDate());
 		assertNull(row.getRemovalFromObservationReason());
+		assertNull(row.getNotes());
 	}
 	
 	@Test
@@ -98,16 +101,18 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 		form.setTransferToGroup3Reason(concept(MdrtbConcepts.TB_HIV));
 		form.setRemovalFromObservationDate(date("2025-04-01"));
 		form.setRemovalFromObservationReason("Moved abroad");
+		form.setNotes("Seen by the district phthisiatrician");
 		
 		EndOfTreatmentData row = new EndOfTreatmentData();
 		row.fillEndOfTreatmentColumns(form);
 		
 		assertEquals(name(MdrtbConcepts.DISPENSARY_GROUP_IB), row.getDispensaryGroup());
-		assertEquals(sdf.format(date("2023-10-01")), row.getTransferToGroup2Date());
-		assertEquals(sdf.format(date("2024-04-01")), row.getTransferToGroup3Date());
+		assertEquals("01.10.2023", row.getTransferToGroup2Date());
+		assertEquals("01.04.2024", row.getTransferToGroup3Date());
 		assertEquals(name(MdrtbConcepts.TB_HIV), row.getTransferToGroup3Reason());
-		assertEquals(sdf.format(date("2025-04-01")), row.getRemovalFromObservationDate());
+		assertEquals("01.04.2025", row.getRemovalFromObservationDate());
 		assertEquals("Moved abroad", row.getRemovalFromObservationReason());
+		assertEquals("Seen by the district phthisiatrician", row.getNotes());
 	}
 	
 	@Test
@@ -122,13 +127,13 @@ public class EndOfTreatmentDataColumnsTest extends MdrtbTestBase {
 		List<Map<String, Object>> xrays = row.getFollowupXrays();
 		assertEquals(3, xrays.size());
 		assertEquals(6, xrays.get(0).get("monthOfTreatment"));
-		assertEquals(sdf.format(date("2024-02-01")), xrays.get(0).get("date"));
+		assertEquals("01.02.2024", xrays.get(0).get("date"));
 		assertEquals(name(MdrtbConcepts.XRAY_NORMAL), xrays.get(0).get("result"));
 		assertEquals(12, xrays.get(1).get("monthOfTreatment"));
-		assertEquals(sdf.format(date("2024-08-01")), xrays.get(1).get("date"));
+		assertEquals("01.08.2024", xrays.get(1).get("date"));
 		assertEquals(name(MdrtbConcepts.XRAY_ABNORMAL), xrays.get(1).get("result"));
 		assertEquals(18, xrays.get(2).get("monthOfTreatment"));
-		assertEquals(sdf.format(date("2025-02-01")), xrays.get(2).get("date"));
+		assertEquals("01.02.2025", xrays.get(2).get("date"));
 		assertNull(xrays.get(2).get("result"));
 	}
 	

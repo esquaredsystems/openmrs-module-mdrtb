@@ -189,6 +189,10 @@ public class MdrtbConstants {
 	
 	public static final String DST_TEST_GROUP = "DST";
 	
+	public static final String XPERT_ULTRA_TEST_GROUP = "XPERT ULTRA";
+	
+	public static final String XPERT_XDR_TEST_GROUP = "XPERT XDR";
+	
 	/** END - Common Lab **/
 	/**********************/
 	

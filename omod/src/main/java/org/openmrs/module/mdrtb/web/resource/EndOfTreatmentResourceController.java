@@ -44,6 +44,9 @@ public class EndOfTreatmentResourceController extends BaseReportResource<SimpleE
 		description.addProperty("dateOfBirth");
 		description.addProperty("registrationDate");
 		description.addProperty("registrationFacility");
+		description.addProperty("siteOfDisease");
+		description.addProperty("diagnosisKey");
+		description.addProperty("diagnosis");
 		description.addProperty("treatmentOutcome");
 		description.addProperty("treatmentOutcomeDate");
 		description.addProperty("endOfTreatmentUuid");
@@ -55,6 +58,7 @@ public class EndOfTreatmentResourceController extends BaseReportResource<SimpleE
 		description.addProperty("transferToGroup3Reason");
 		description.addProperty("removalFromObservationDate");
 		description.addProperty("removalFromObservationReason");
+		description.addProperty("notes");
 		return description;
 	}
 	

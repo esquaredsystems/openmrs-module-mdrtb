@@ -74,6 +74,7 @@ public class EndOfTreatmentFormTest extends MdrtbTestBase {
 		assertNull(form.getTransferToGroup3Reason());
 		assertNull(form.getRemovalFromObservationDate());
 		assertNull(form.getRemovalFromObservationReason());
+		assertNull(form.getNotes());
 	}
 	
 	@Test
@@ -174,6 +175,18 @@ public class EndOfTreatmentFormTest extends MdrtbTestBase {
 		form.setRemovalFromObservationReason("   ");
 		assertNull(form.getRemovalFromObservationReason());
 		assertFalse(countObs(MdrtbConcepts.REASON_FOR_REMOVAL_FROM_DISPENSARY_OBSERVATION, false) > 0);
+	}
+	
+	@Test
+	public void setNotes_shouldStoreChangeAndClearText() {
+		form.setNotes("Follow-up at the district centre");
+		assertEquals("Follow-up at the district centre", form.getNotes());
+		form.setNotes("Moved to Khujand");
+		assertEquals("Moved to Khujand", form.getNotes());
+		assertEquals(1, countObs(MdrtbConcepts.CLINICIAN_NOTES, false));
+		form.setNotes("   ");
+		assertNull(form.getNotes());
+		assertEquals(0, countObs(MdrtbConcepts.CLINICIAN_NOTES, false));
 	}
 	
 	@Test

@@ -47,6 +47,8 @@ public class SimpleEndOfTreatmentForm extends BaseOpenmrsData {
 	
 	private String removalFromObservationReason;
 	
+	private String notes;
+	
 	public SimpleEndOfTreatmentForm() {
 	}
 	
@@ -84,6 +86,7 @@ public class SimpleEndOfTreatmentForm extends BaseOpenmrsData {
 		setTransferToGroup3Reason(endOfTreatmentForm.getTransferToGroup3Reason());
 		setRemovalFromObservationDate(endOfTreatmentForm.getRemovalFromObservationDate());
 		setRemovalFromObservationReason(endOfTreatmentForm.getRemovalFromObservationReason());
+		setNotes(endOfTreatmentForm.getNotes());
 	}
 	
 	/**
@@ -108,6 +111,7 @@ public class SimpleEndOfTreatmentForm extends BaseOpenmrsData {
 		endOfTreatmentForm.setTransferToGroup3Reason(getTransferToGroup3Reason());
 		endOfTreatmentForm.setRemovalFromObservationDate(getRemovalFromObservationDate());
 		endOfTreatmentForm.setRemovalFromObservationReason(getRemovalFromObservationReason());
+		endOfTreatmentForm.setNotes(getNotes());
 		return endOfTreatmentForm;
 	}
 	
@@ -208,5 +212,13 @@ public class SimpleEndOfTreatmentForm extends BaseOpenmrsData {
 	
 	public void setRemovalFromObservationReason(String removalFromObservationReason) {
 		this.removalFromObservationReason = removalFromObservationReason;
+	}
+	
+	public String getNotes() {
+		return notes;
+	}
+	
+	public void setNotes(String notes) {
+		this.notes = notes;
 	}
 }

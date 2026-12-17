@@ -122,7 +122,13 @@ public class TB03DataResourceController extends BaseReportResource<SimpleTB03Dat
 		List<TB03Data> patientSet = TB03ExportController.getTB03PatientSet(year, quarter, month, month2, locList);
 		List<SimpleTB03Data> list = new ArrayList<>();
 		for (TB03Data tb03Data : patientSet) {
-			list.add(new SimpleTB03Data(tb03Data));
+			SimpleTB03Data simpleObj = new SimpleTB03Data(tb03Data);
+			/* TODO: attach the End of Treatment form
+			EndOfTreatmentData eot = ;
+			SimpleEndOfTreatmentData eotData = new SimpleEndOfTreatmentData(eot)
+			simpleObj.setEndOfTreatment(eotData)
+			 */
+			list.add(simpleObj);
 		}
 		return new NeedsPaging<>(list, context);
 	}

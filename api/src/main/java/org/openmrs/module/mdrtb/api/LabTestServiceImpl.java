@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 import org.openmrs.Concept;
+import org.openmrs.ConceptName;
 import org.openmrs.Encounter;
 import org.openmrs.Order;
 import org.openmrs.OrderType;
@@ -756,23 +757,66 @@ public class LabTestServiceImpl extends BaseOpenmrsService implements LabTestSer
 	
 	@Transactional(readOnly = true)
 	public LabTestAttributeType getLabTestAttributeTypeByTestTypeAndName(LabTestType testType, String name) {
-		List<LabTestAttributeType> list = getLabTestAttributeTypes(testType, false);
-		for (LabTestAttributeType type : list) {
-			if (type.getName().equalsIgnoreCase(name)) {
-				return type;
+		return findAttributeType(getLabTestAttributeTypes(testType, false), name);
+	}
+	
+	/**
+	 * The attribute type in the list that "name" stands for, or null.
+	 * <p>
+	 * Callers pass MdrtbConcepts constants, which since 2026-10-08 are concept UUIDs, not names. The
+	 * lab attribute types are still known by name ("MTB RESULT"), so comparing names alone never
+	 * matched, and every lab result read through it came back empty. An attribute type is therefore
+	 * found, in this order of preference:
+	 * <ol>
+	 * <li>by its name (a caller that still passes the name),</li>
+	 * <li>by its datatype_config, which holds the UUID of the concept behind a coded attribute (e.g.
+	 * MTB RESULT),</li>
+	 * <li>by the name of that concept, for attributes without a concept in datatype_config (dates,
+	 * numbers, text such as MONTH OF TREATMENT).</li>
+	 * </ol>
+	 * When several types match at the same step, the last one wins, as before.
+	 */
+	static LabTestAttributeType findAttributeType(List<LabTestAttributeType> types, String name) {
+		if (types == null || name == null) {
+			return null;
+		}
+		LabTestAttributeType byName = null;
+		LabTestAttributeType byDatatypeConfig = null;
+		for (LabTestAttributeType type : types) {
+			if (name.equalsIgnoreCase(type.getName())) {
+				byName = type;
+			}
+			if (name.equalsIgnoreCase(type.getDatatypeConfig())) {
+				byDatatypeConfig = type;
 			}
 		}
-		return null;
+		if (byName != null) {
+			return byName;
+		}
+		if (byDatatypeConfig != null) {
+			return byDatatypeConfig;
+		}
+		Concept concept = Context.getConceptService().getConceptByUuid(name);
+		if (concept == null) {
+			return null;
+		}
+		LabTestAttributeType byConceptName = null;
+		for (LabTestAttributeType type : types) {
+			for (ConceptName conceptName : concept.getNames()) {
+				if (type.getName() != null && type.getName().equalsIgnoreCase(conceptName.getName())) {
+					byConceptName = type;
+				}
+			}
+		}
+		return byConceptName;
 	}
 	
 	private LabTestAttribute getAttributeByTestAndNameFromAttributeTypeSubset(LabTest labTest, String name,
 	        List<LabTestAttributeType> attributeTypeSubset) {
 		Collection<LabTestAttribute> attributes = labTest.getActiveAttributes();
-		LabTestAttributeType targetAttributeType = null;
-		for (LabTestAttributeType type : attributeTypeSubset) {
-			if (type.getName().equalsIgnoreCase(name)) {
-				targetAttributeType = type;
-			}
+		LabTestAttributeType targetAttributeType = findAttributeType(attributeTypeSubset, name);
+		if (targetAttributeType == null) {
+			return null;
 		}
 		for (LabTestAttribute attribute : attributes) {
 			if (attribute.getAttributeType().equals(targetAttributeType)) {
@@ -849,6 +893,34 @@ public class LabTestServiceImpl extends BaseOpenmrsService implements LabTestSer
 			}
 		}
 		return getAttributeByTestAndNameFromAttributeTypeSubset(labTest, name, hain2AttributeTypes);
+	}
+	
+	@Transactional(readOnly = true)
+	public LabTestAttribute getXpertUltraAttributeByTestAndName(LabTest labTest, String name) {
+		List<LabTestAttributeType> ultraAttributeTypes = new ArrayList<>();
+		for (LabTestAttributeType at : getAllLabTestAttributeTypes(false)) {
+			if (at.getLabTestType() != null && at.getGroupName() != null
+					&& at.getLabTestType().getUuid().equals(MdrtbActivator.MDRTB_TEST_TYPE_UUID)) {
+				if (at.getGroupName().equalsIgnoreCase(MdrtbConstants.XPERT_ULTRA_TEST_GROUP)) {
+					ultraAttributeTypes.add(at);
+				}
+			}
+		}
+		return getAttributeByTestAndNameFromAttributeTypeSubset(labTest, name, ultraAttributeTypes);
+	}
+	
+	@Transactional(readOnly = true)
+	public LabTestAttribute getXpertXdrAttributeByTestAndName(LabTest labTest, String name) {
+		List<LabTestAttributeType> xdrAttributeTypes = new ArrayList<>();
+		for (LabTestAttributeType at : getAllLabTestAttributeTypes(false)) {
+			if (at.getLabTestType() != null && at.getGroupName() != null
+					&& at.getLabTestType().getUuid().equals(MdrtbActivator.MDRTB_TEST_TYPE_UUID)) {
+				if (at.getGroupName().equalsIgnoreCase(MdrtbConstants.XPERT_XDR_TEST_GROUP)) {
+					xdrAttributeTypes.add(at);
+				}
+			}
+		}
+		return getAttributeByTestAndNameFromAttributeTypeSubset(labTest, name, xdrAttributeTypes);
 	}
 	
 	@Transactional(readOnly = true)

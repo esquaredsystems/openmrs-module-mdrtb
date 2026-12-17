@@ -1219,4 +1219,85 @@ public class MdrtbConcepts {
 	public static final String DATE_OF_REMOVAL_FROM_DISPENSARY_OBSERVATION = "bf0c89bf-e21b-11f1-a96b-4b168d83ea09"; // DATE OF REMOVAL FROM DISPENSARY OBSERVATION (date)
 	
 	public static final String REASON_FOR_REMOVAL_FROM_DISPENSARY_OBSERVATION = "bf0c89c0-e21b-11f1-a96b-4b168d83ea09"; // REASON FOR REMOVAL FROM DISPENSARY OBSERVATION (text)
+	
+	// Lab results read for the "basis for diagnosis" of the End of Treatment report (2026-12-17)
+	public static final String MICROSCOPY_RESULT = "95e4c5b3-713b-4c79-87ba-8eaa0d06a37b"; // MICROSCOPY RESULT (smear lab result: NEGATIVE, 1-19 AFB, 1+, 2+, 3+)
+	
+	public static final String AFB_1 = "3fbe1327-bff8-488e-96a2-41fe0413b640"; // 1 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_2 = "9f933c9f-cad4-4ace-a17b-0a7dea847f93"; // 2 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_3 = "fa480256-4431-40b2-90f2-a58d636907d5"; // 3 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_4 = "b4d0092c-ed54-4956-b165-9052b9a63ac5"; // 4 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_5 = "e1ca7479-791a-451b-a623-1387adde596d"; // 5 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_6 = "706b7b93-b0a9-4aaf-80a8-be5b00ae1158"; // 6 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_7 = "d5023f98-dac0-435b-af91-4cc636bebdd0"; // 7 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_8 = "84a3b354-45af-4b17-a835-01f59620f4c5"; // 8 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_9 = "4883fe1a-e5b5-4c71-83c3-68c3bd92045b"; // 9 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_10 = "523474c1-443d-451f-b8fd-3a3d7e72d6e2"; // 10 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_11 = "d80a622b-f9d1-448c-9f25-25716a949ea6"; // 11 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_12 = "c3451116-6ea0-458d-9bce-fc964ea036f9"; // 12 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_13 = "cab078bf-3c54-40e8-b96c-1992c67c1e85"; // 13 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_14 = "763031ad-ec91-4f6d-b962-87f2f13e2d19"; // 14 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_15 = "809263dd-e71d-4e46-b7d2-2f04eb0e1f44"; // 15 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_16 = "85bd0bed-c227-49e0-beec-742fb030d775"; // 16 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_17 = "45e344e9-8602-48fb-a7c5-04794ab1e277"; // 17 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_18 = "27c4ac12-3794-49be-bc23-826890a760ae"; // 18 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String AFB_19 = "d356245c-e720-4c9f-86c9-5a152bcb76e3"; // 19 AFB (answer of MICROSCOPY RESULT)
+	
+	public static final String ONE_PLUS = "101faa14-597a-407f-8194-9916c499fe0f"; // 1+ (answer of MICROSCOPY RESULT)
+	
+	public static final String TWO_PLUS = "988bb860-bd4f-4ddb-9a51-bdcbd4ddeb5c"; // 2+ (answer of MICROSCOPY RESULT)
+	
+	public static final String THREE_PLUS = "2f6e5065-fef6-45f8-afd4-d4f951de8390"; // 3+ (answer of MICROSCOPY RESULT)
+	
+	public static final String XPERT_ULTRA_RESULT = "ab70a74d-2bcd-4deb-abe7-d3dc9058edaf"; // XPERT ULTRA RESULT
+	
+	public static final String ULTRA_POSITIVE_SUSCEPTIBLE = "64beecc6-37f8-4a1c-bdc3-5bdfa7023876"; // POSITIVE (+) / S (MTB detected, Rif susceptible)
+	
+	public static final String ULTRA_POSITIVE_RESISTANT = "0a289183-8613-4614-9d1c-66cc37a3faeb"; // POSITIVE (+) / R (MTB detected, Rif resistant)
+	
+	public static final String ULTRA_POSITIVE_INDETERMINATE = "3833cee6-26cf-4964-b51e-0bb577633aee"; // POSITIVE (+) / I (MTB detected, Rif indeterminate)
+	
+	public static final String ULTRA_POSITIVE_TRACE = "61fb4708-7476-4b4d-a75a-cffce3cdb1d3"; // POSITIVE (+) / TRACE (MTB trace, no Rif result)
+	
+	public static final String XPERT_XDR_RESULT = "f4cde26f-614b-4015-8c20-497bc90f7de1"; // XPERT XDR RESULT
+	
+	public static final String XDR_POSITIVE = "cd0f1c3c-a9f2-425b-aee9-c70cbc00a1b7"; // POSITIVE (+) (answer of XPERT XDR RESULT)
+	
+	public static final String XDR_ISONIAZID = "e03067c3-2e0d-4b27-aaa7-0a21683e2543"; // ISONIAZID (H) (Xpert XDR drug result)
+	
+	public static final String XDR_FLUOROQUINOLONES = "32342299-8bc1-4eb2-a02e-797140ee763e"; // FLUOROQUINOLONES (FQ) (Xpert XDR drug result)
+	
+	public static final String XDR_AMIKACIN = "ab9ebf0d-767b-4319-abdb-86bede788c20"; // AMIKACIN (AM) (Xpert XDR drug result)
+	
+	public static final String XDR_CAPREOMYCIN = "84156f85-6d51-43ae-8dfd-90563027b9b8"; // CAPREOMYCIN (CM) (Xpert XDR drug result)
+	
+	public static final String XDR_KANAMYCIN = "bdf9767b-745e-4d67-9c91-786030507a16"; // KANAMYCIN (KM) (Xpert XDR drug result)
+	
+	public static final String XDR_PROTHIONAMIDE_ETHIONAMIDE = "a3820030-1c76-4251-8323-7f33f7f56761"; // PROTHIONAMIDE/ETHIONAMIDE (PTO/ETO) (Xpert XDR drug result)
+	
+	public static final String XDR_SENSITIVE = "9ab2ab88-b440-431d-94f9-e03e5dfe5748"; // SENSITIVE (S) (answer of the Xpert XDR drug results)
+	
+	public static final String XDR_RESISTANT = "b4d6bd5d-e8ad-462f-97be-f6b2ddfc9441"; // RESISTANT (R) (answer of the Xpert XDR drug results)
+	
+	public static final String RESISTANT = "31b4bdc0-0370-102d-b0e3-001ec94a0cc1"; // RESISTANT (answer of the lab DST drug results)
+	
+	public static final String SUSCEPTIBLE = "57e8ebf0-67d8-4ae8-a566-e3e5d90a1aa8"; // SUSCEPTIBLE (answer of the lab DST drug results)
 }
