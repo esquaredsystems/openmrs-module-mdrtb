@@ -83,9 +83,10 @@ public class EndOfTreatmentController {
 	 * anatomicalSite: PTB/EPTB, shown by its short name as in the TB03 report.
 	 * <p>
 	 * Basis for diagnosis: from the lab results of this patient program ({@link BasisForDiagnosis};
-	 * mdrtb tells an MDR-TB program from a DOTS one). Only when the program has no lab result at all,
-	 * Form 89 "Clinical Diagnosis" of form89ProgramId (a DOTS program) is shown instead: LOCATION OF
-	 * PTB, or LOCATION OF EPTB when there is no PTB value; without that too, "Clinically diagnosed".
+	 * mdrtb tells an MDR-TB program from a DOTS one). Only when the program has no lab result at
+	 * all, Form 89 "Clinical Diagnosis" of form89ProgramId (a DOTS program) is shown instead:
+	 * LOCATION OF PTB, or LOCATION OF EPTB when there is no PTB value; without that too,
+	 * "Clinically diagnosed".
 	 */
 	private static EndOfTreatmentData newRow(Patient patient, Integer patientProgramId, Date registrationDate,
 	        Location registrationLocation, Concept treatmentOutcome, Date treatmentOutcomeDate, Concept anatomicalSite,
